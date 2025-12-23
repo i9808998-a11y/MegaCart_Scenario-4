@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | MegaCart</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header id="main-header"></header>
+
+    <main class="container admin-dashboard">
+        <h1>Admin Dashboard</h1>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-box"></i>
+                <h3>Total Products</h3>
+                <p id="stat-total-products">0</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-shopping-cart"></i>
+                <h3>Total Orders</h3>
+                <p id="stat-total-orders">0</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-rupee-sign"></i>
+                <h3>Total Sales (INR)</h3>
+                <p id="stat-total-sales">₹0</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <h3>Total Customers</h3>
+                <p id="stat-total-customers">0</p>
+            </div>
+        </div>
+        
+        <div class="dashboard-actions">
+            <h2>Quick Actions</h2>
+            <a href="admin-products.html" class="btn btn-primary"><i class="fas fa-eye"></i> View All Products</a>
+            <a href="admin-orders.html" class="btn btn-secondary"><i class="fas fa-clipboard-list"></i> View All Orders</a>
+            <a href="admin-categories.html" class="btn btn-secondary"><i class="fas fa-tags"></i> Manage Categories</a>
+            <a href="admin-users.html" class="btn btn-secondary"><i class="fas fa-users"></i> Manage Users</a>
+        </div>
+
+        <div class="dashboard-charts">
+            <div class="chart-container">
+                <h3>Monthly Orders</h3>
+                <canvas id="monthly-orders-chart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>Category Performance</h3>
+                <canvas id="category-chart"></canvas>
+            </div>
+        </div>
+
+        <!-- Recent Users Section -->
+        <div class="recent-users-section">
+            <h2>Recent Users</h2>
+            <div class="table-container">
+                <table id="recent-users-table">
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Registered On</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recent-users-table-body">
+                        <!-- Table rows will be inserted by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer id="main-footer"></footer>
+    <div id="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>

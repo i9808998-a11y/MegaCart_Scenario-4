@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Shopping Cart | MegaCart</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header id="main-header"></header>
+
+    <main class="container cart-page">
+        <h1>Your Shopping Cart</h1>
+        <div class="cart-layout">
+            <div class="cart-items-container" id="cart-items-container">
+                <!-- Cart items will be dynamically inserted here -->
+            </div>
+            <aside class="cart-summary">
+                <h2>Price Summary</h2>
+                <div class="summary-line">
+                    <span>Item Total:</span>
+                    <span id="summary-item-total">₹0</span>
+                </div>
+                <div class="summary-line">
+                    <span>Discount:</span>
+                    <span id="summary-discount">-₹0</span>
+                </div>
+                <div class="summary-line">
+                    <span>Delivery:</span>
+                    <span id="summary-delivery">₹0</span>
+                </div>
+                <div class="summary-line">
+                    <span>GST (18%):</span>
+                    <span id="summary-gst">₹0</span>
+                </div>
+                <hr>
+                <div class="summary-line total">
+                    <span>Grand Total:</span>
+                    <span id="summary-grand-total">₹0</span>
+                </div>
+                <div class="promo-code-section">
+                    <input type="text" id="promo-code-input" placeholder="Enter promo code">
+                    <button id="apply-promo-btn" class="btn btn-secondary">Apply</button>
+                </div>
+                <a href="checkout.html" class="btn btn-primary checkout-btn">Proceed to Checkout</a>
+            </aside>
+        </div>
+    </main>
+
+    <footer id="main-footer"></footer>
+    <div id="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>

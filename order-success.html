@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Successful! | MegaCart</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header id="main-header"></header>
+
+    <main class="container order-success-page">
+        <div class="success-animation">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <h1>Order Placed Successfully!</h1>
+        <p>Thank you for shopping with MegaCart.</p>
+        <div class="order-details">
+            <p>Your Order ID is: <strong id="order-id-display"></strong></p>
+            <p>We've sent a confirmation email with your order details.</p>
+        </div>
+        <div class="delivery-estimate">
+            <i class="fas fa-truck"></i>
+            <p>Estimated Delivery by <strong id="delivery-date-display"></strong></p>
+        </div>
+        <div class="success-actions">
+            <a href="shop.html" class="btn btn-primary">Continue Shopping</a>
+            <button id="track-order-btn" class="btn btn-secondary">Track Your Order (Simulated)</button>
+        </div>
+        <div id="surprise-coupon" class="surprise-coupon" style="display: none;">
+            <h3>Surprise! Here's a coupon for your next purchase:</h3>
+            <div class="coupon-code">
+                <span id="coupon-code-text"></span>
+                <button id="copy-coupon-btn">Copy</button>
+            </div>
+        </div>
+    </main>
+
+    <footer id="main-footer"></footer>
+    <div id="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>

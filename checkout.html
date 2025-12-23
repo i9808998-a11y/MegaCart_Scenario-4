@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | MegaCart</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header id="main-header"></header>
+
+    <main class="container checkout-page">
+        <h1>Checkout</h1>
+        <div class="checkout-layout">
+            <div class="checkout-form-container">
+                <h2>Delivery Information</h2>
+                <form id="checkout-form">
+                    <div class="form-group">
+                        <label for="full-name">Full Name</label>
+                        <input type="text" id="full-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mobile">Mobile Number</label>
+                        <input type="tel" id="mobile" pattern="[0-9]{10}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address (Street, House No.)</label>
+                        <input type="text" id="address" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <input type="text" id="city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="state">State</label>
+                            <input type="text" id="state" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="pincode">Pincode</label>
+                        <input type="text" id="pincode" pattern="[0-9]{6}" required>
+                        <button type="button" id="check-pincode-btn" class="btn btn-secondary">Check Serviceability</button>
+                        <p id="pincode-status"></p>
+                    </div>
+                    
+                    <h3>Payment Method</h3>
+                    <div class="payment-options">
+                        <label><input type="radio" name="payment" value="COD" checked> Cash on Delivery (COD)</label>
+                        <label><input type="radio" name="payment" value="UPI"> UPI (Simulated)</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary place-order-btn">Place Order</button>
+                </form>
+            </div>
+            <aside class="order-overview">
+                <h2>Order Overview</h2>
+                <div id="order-overview-items">
+                    <!-- Cart items will be dynamically inserted here -->
+                </div>
+                <div class="summary-line total">
+                    <span>Grand Total:</span>
+                    <span id="overview-grand-total">₹0</span>
+                </div>
+                 <div class="delivery-estimate">
+                    <i class="fas fa-truck"></i>
+                    <p>Estimated Delivery by <strong id="delivery-date"></strong></p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer id="main-footer"></footer>
+    <div id="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>

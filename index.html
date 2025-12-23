@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MegaCart – Smart Shopping Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header id="main-header"></header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Premium Products, Delivered to You</h1>
+                <p>Shop in Indian Rupees – Fast Delivery – Best Prices</p>
+                <div class="hero-buttons">
+                    <a href="shop.html" class="btn btn-primary">Shop Now</a>
+                    <a href="shop.html?filter=deals" class="btn btn-secondary">View Deals</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Categories with Mega Menu -->
+        <section class="container section">
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="categories-grid" id="categories-container">
+                <!-- Categories will be inserted here by JS -->
+            </div>
+        </section>
+
+        <!-- Best Selling Products -->
+        <section class="container section">
+            <h2 class="section-title">Best Selling Products</h2>
+            <div class="products-grid" id="bestsellers-container">
+                <!-- Products will be inserted here by JS -->
+            </div>
+        </section>
+
+        <!-- Limited-Time Offer -->
+        <section class="container section flash-sale">
+            <div class="flash-sale-banner">
+                <h2><i class="fas fa-bolt"></i> Flash Sale</h2>
+                <p>Deals end in: <span id="countdown-timer">02:45:30</span></p>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="container section about-section">
+            <h2 class="section-title">About MegaCart</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>MegaCart is your one-stop destination for all your shopping needs. We offer a wide range of products across various categories, including electronics, fashion, home goods, groceries, toys, and gifts.</p>
+                    
+                    <h3>Our Mission</h3>
+                    <p>Our mission is to provide a seamless and enjoyable shopping experience for our customers. We strive to offer high-quality products at competitive prices, with fast and reliable delivery.</p>
+                    
+                    <h3>Our Values</h3>
+                    <ul>
+                        <li>Customer satisfaction is our top priority</li>
+                        <li>We believe in transparency and honesty</li>
+                        <li>We are committed to innovation and continuous improvement</li>
+                        <li>We value diversity and inclusion</li>
+                    </ul>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80" alt="About MegaCart">
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="container section contact-section">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Our Address</h4>
+                            <p>123 Shopping Street, Commercial Complex, Mumbai, Maharashtra 400001</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+91 9876543210</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>support@megacart.in</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <form class="contact-form" id="home-contact-form">
+                    <div class="form-group">
+                        <label for="contact-name">Your Name</label>
+                        <input type="text" id="contact-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email">Your Email</label>
+                        <input type="email" id="contact-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-subject">Subject</label>
+                        <input type="text" id="contact-subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-message">Message</label>
+                        <textarea id="contact-message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer id="main-footer"></footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

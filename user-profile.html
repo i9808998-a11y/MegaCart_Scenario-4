@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | MegaCart</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header id="main-header"></header>
+
+    <main class="container profile-page">
+        <div class="profile-container">
+            <aside class="profile-sidebar">
+                <div class="profile-avatar">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377f5a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Profile">
+                    <h2 id="user-name-display">John Doe</h2>
+                    <p id="user-email-display">john.doe@example.com</p>
+                </div>
+                <ul class="profile-menu">
+                    <li><a href="#" class="menu-item active" data-section="personal-info"><i class="fas fa-user"></i> Personal Information</a></li>
+                    <li><a href="#" class="menu-item" data-section="orders"><i class="fas fa-shopping-bag"></i> My Orders</a></li>
+                    <li><a href="#" class="menu-item" data-section="addresses"><i class="fas fa-map-marker-alt"></i> Saved Addresses</a></li>
+                    <li><a href="#" class="menu-item" data-section="payment"><i class="fas fa-credit-card"></i> Payment Methods</a></li>
+                    <li><a href="#" class="menu-item" data-section="wishlist"><i class="fas fa-heart"></i> Wishlist</a></li>
+                    <li><a href="#" class="menu-item" data-section="tracking"><i class="fas fa-truck"></i> Track Orders</a></li>
+                    <li><a href="#" class="menu-item" data-section="about"><i class="fas fa-info-circle"></i> About Us</a></li>
+                    <li><a href="#" class="menu-item" data-section="contact"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                    <li><a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </aside>
+            
+            <div class="profile-content">
+                <!-- Personal Information Section -->
+                <section class="profile-section active" id="personal-info">
+                    <h2>Personal Information</h2>
+                    <form class="profile-form" id="personal-info-form">
+                        <div class="form-group">
+                            <label for="profile-name">Full Name</label>
+                            <input type="text" id="profile-name" value="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-email">Email</label>
+                            <input type="email" id="profile-email" value="john.doe@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-phone">Phone Number</label>
+                            <input type="tel" id="profile-phone" value="+91 9876543210">
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-dob">Date of Birth</label>
+                            <input type="date" id="profile-dob" value="1990-01-01">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="profile-bio">Bio</label>
+                            <textarea id="profile-bio" rows="4">Passionate shopper and tech enthusiast.</textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </form>
+                </section>
+                
+                <!-- My Orders Section -->
+                <section class="profile-section" id="orders">
+                    <h2>My Orders</h2>
+                    <div class="table-container">
+                        <table id="user-orders-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Date</th>
+                                    <th>Items</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="user-orders-table-body">
+                                <!-- Table rows will be inserted by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <!-- Saved Addresses Section -->
+                <section class="profile-section" id="addresses">
+                    <h2>Saved Addresses</h2>
+                    <div class="address-list" id="address-list">
+                        <!-- Addresses will be inserted by JS -->
+                    </div>
+                    <button class="btn btn-primary" id="add-address-btn">Add New Address</button>
+                </section>
+                
+                <!-- Payment Methods Section -->
+                <section class="profile-section" id="payment">
+                    <h2>Payment Methods</h2>
+                    <div class="payment-methods-list" id="payment-methods-list">
+                        <!-- Payment methods will be inserted by JS -->
+                    </div>
+                    <button class="btn btn-primary" id="add-payment-btn">Add New Payment Method</button>
+                </section>
+                
+                <!-- Wishlist Section -->
+                <section class="profile-section" id="wishlist">
+                    <h2>My Wishlist</h2>
+                    <div class="products-grid" id="wishlist-products-grid">
+                        <!-- Wishlist products will be inserted by JS -->
+                    </div>
+                </section>
+                
+                <!-- Track Orders Section -->
+                <section class="profile-section" id="tracking">
+                    <h2>Track Your Orders</h2>
+                    <div class="tracking-container">
+                        <div class="tracking-form">
+                            <div class="form-group">
+                                <label for="tracking-order-id">Enter Order ID</label>
+                                <input type="text" id="tracking-order-id" placeholder="e.g., ORD1234567890">
+                                <button id="track-order-submit" class="btn btn-primary">Track Order</button>
+                            </div>
+                        </div>
+                        <div id="tracking-result" class="tracking-result" style="display: none;">
+                            <!-- Tracking result will be displayed here -->
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- About Us Section -->
+                <section class="profile-section" id="about">
+                    <h2>About MegaCart</h2>
+                    <div class="about-content">
+                        <p>MegaCart is your one-stop destination for all your shopping needs. We offer a wide range of products across various categories, including electronics, fashion, home goods, groceries, toys, and gifts.</p>
+                        
+                        <h3>Our Mission</h3>
+                        <p>Our mission is to provide a seamless and enjoyable shopping experience for our customers. We strive to offer high-quality products at competitive prices, with fast and reliable delivery.</p>
+                        
+                        <h3>Our Values</h3>
+                        <ul style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <li style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                                <i class="fas fa-check-circle" style="color: var(--success-color); margin-right: 0.5rem;"></i>
+                                Customer satisfaction is our top priority
+                            </li>
+                            <li style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                                <i class="fas fa-check-circle" style="color: var(--success-color); margin-right: 0.5rem;"></i>
+                                We believe in transparency and honesty
+                            </li>
+                            <li style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                                <i class="fas fa-check-circle" style="color: var(--success-color); margin-right: 0.5rem;"></i>
+                                We are committed to innovation and continuous improvement
+                            </li>
+                            <li style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+                                <i class="fas fa-check-circle" style="color: var(--success-color); margin-right: 0.5rem;"></i>
+                                We value diversity and inclusion
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f5a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Team Member">
+                            <h4>Rahul Sharma</h4>
+                            <p>CEO & Founder</p>
+                        </div>
+                        <div class="team-member">
+                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b78?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Team Member">
+                            <h4>Priya Patel</h4>
+                            <p>Head of Operations</p>
+                        </div>
+                        <div class="team-member">
+                            <img src="https://images.unsplash.com/photo-1500648767791-7041f2a55e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Team Member">
+                            <h4>Amit Singh</h4>
+                            <p>Head of Technology</p>
+                        </div>
+                        <div class="team-member">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87791f5a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Team Member">
+                            <h4>Neha Gupta</h4>
+                            <p>Head of Marketing</p>
+                        </div>
+                    </div>
+                </section>
+                </section>
+                
+                <!-- Contact Us Section -->
+                <section class="profile-section" id="contact">
+                    <h2>Contact Us</h2>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Our Address</h4>
+                                <p>123 Shopping Street, Commercial Complex, Mumbai, Maharashtra 400001</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Phone</h4>
+                                <p>+91 9876543210</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email</h4>
+                                <p>support@megacart.in</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <form class="contact-form" id="contact-form">
+                        <div class="form-group">
+                            <label for="contact-name">Your Name</label>
+                            <input type="text" id="contact-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email">Your Email</label>
+                            <input type="email" id="contact-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-subject">Subject</label>
+                            <input type="text" id="contact-subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-message">Message</label>
+                            <textarea id="contact-message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer id="main-footer"></footer>
+    <div id="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>

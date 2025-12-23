@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop All Products | MegaCart</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header id="main-header"></header>
+
+    <main class="container shop-page">
+        <div class="shop-header">
+            <h1>All Products</h1>
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search for products...">
+                <button id="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+        
+        <div class="shop-layout">
+            <!-- Filters Sidebar -->
+            <aside class="filters-sidebar">
+                <h3>Filters</h3>
+                <div class="filter-group">
+                    <label for="category-filter">Category</label>
+                    <select id="category-filter">
+                        <option value="">All Categories</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="subcategory-filter">Subcategory</label>
+                    <select id="subcategory-filter">
+                        <option value="">All Subcategories</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="price-range">Price Range: ₹<span id="price-value">25000</span></label>
+                    <input type="range" id="price-range" min="0" max="50000" value="25000" step="500">
+                </div>
+                <div class="filter-group">
+                    <label><input type="checkbox" id="in-stock-filter"> In Stock Only</label>
+                </div>
+                <div class="filter-group">
+                    <label><input type="checkbox" id="on-sale-filter"> On Sale</label>
+                </div>
+                <button id="apply-filters-btn" class="btn btn-primary">Apply Filters</button>
+            </aside>
+
+            <!-- Product Grid & Sort -->
+            <div class="shop-content">
+                <div class="sort-bar">
+                    <label for="sort-options">Sort by:</label>
+                    <select id="sort-options">
+                        <option value="featured">Featured</option>
+                        <option value="price-low-high">Price: Low to High</option>
+                        <option value="price-high-low">Price: High to Low</option>
+                        <option value="name-asc">Name: A-Z</option>
+                        <option value="newest">Newest First</option>
+                        <option value="rating">Highest Rated</option>
+                    </select>
+                </div>
+                <div class="products-grid" id="products-grid-container">
+                    <!-- Products will be dynamically inserted here -->
+                </div>
+                <div id="no-results-message" class="no-results" style="display: none;">
+                    <i class="fas fa-search"></i>
+                    <p>No products found matching your criteria.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer id="main-footer"></footer>
+    <div id="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>

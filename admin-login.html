@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | MegaCart</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-image">
+            <div class="auth-image-content">
+                <h2>Admin Portal</h2>
+                <p>Login to manage your store and products</p>
+                
+                <!-- Simple Eyes Only -->
+                <div class="eye-container">
+                    <div class="eye">
+                        <div class="pupil"></div>
+                        <div class="eyelid"></div>
+                    </div>
+                    <div class="eye">
+                        <div class="pupil"></div>
+                        <div class="eyelid"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="auth-form">
+            <h1>Admin Login</h1>
+            <p>MegaCart Admin Portal</p>
+            
+            <div class="auth-form-container active" id="admin-login-form">
+                <form id="admin-login-form">
+                    <div class="form-group">
+                        <label for="admin-email">Email</label>
+                        <input type="email" id="admin-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="admin-password">Password</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="admin-password" required>
+                            <i class="fas fa-eye" id="toggle-admin-password"></i>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label><input type="checkbox" id="admin-remember-me"> Remember me</label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </div>
+                    <p id="admin-login-error-message" class="error-message"></p>
+                </form>
+                <div class="auth-links">
+                    <a href="#" id="admin-forgot-password">Forgot Password?</a>
+                </div>
+            </div>
+            
+            <div class="user-login-link">
+                <p>Are you a customer?</p>
+                <a href="user-login.html" class="btn btn-secondary">User Login</a>
+            </div>
+        </div>
+    </div>
+    <div id="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Products | MegaCart</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header id="main-header"></header>
+
+    <main class="container admin-products-page">
+        <a href="admin-dashboard.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+        
+        <div class="page-header">
+            <h1>Manage Products</h1>
+            <button id="add-product-btn" class="btn btn-primary"><i class="fas fa-plus"></i> Add New Product</button>
+        </div>
+
+        <!-- Add/Edit Product Form (Hidden by default) -->
+        <div id="product-form-container" class="form-modal" style="display: none;">
+            <div class="form-modal-content">
+                <span class="close-btn">&times;</span>
+                <h2 id="form-title">Add New Product</h2>
+                <form id="add-edit-product-form">
+                    <input type="hidden" id="product-id">
+                    <div class="form-group">
+                        <label for="product-name">Name</label>
+                        <input type="text" id="product-name" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-price">Price (INR)</label>
+                            <input type="number" id="product-price" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="product-stock">Stock</label>
+                            <input type="number" id="product-stock" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-category">Category</label>
+                        <select id="product-category" required>
+                            <option value="electronics">Electronics</option>
+                            <option value="fashion">Fashion</option>
+                            <option value="home">Home</option>
+                            <option value="groceries">Groceries</option>
+                            <option value="toys">Toys</option>
+                            <option value="gifts">Gifts</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-subcategory">Subcategory</label>
+                        <select id="product-subcategory" required>
+                            <!-- Subcategories will be populated by JS based on category -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-image">Image URL</label>
+                        <input type="url" id="product-image" placeholder="https://...">
+                    </div>
+                    <div class="form-group">
+                        <label for="product-description">Description</label>
+                        <textarea id="product-description" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Product</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Product Table -->
+        <div class="table-container">
+            <div class="table-controls">
+                <input type="text" id="product-search" placeholder="Search products...">
+                <select id="product-sort">
+                    <option value="name-asc">Name (A-Z)</option>
+                    <option value="name-desc">Name (Z-A)</option>
+                    <option value="price-low-high">Price (Low-High)</option>
+                    <option value="price-high-low">Price (High-Low)</option>
+                </select>
+            </div>
+            <table id="products-table">
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="products-table-body">
+                    <!-- Table rows will be inserted by JS -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer id="main-footer"></footer>
+    <div id="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>
